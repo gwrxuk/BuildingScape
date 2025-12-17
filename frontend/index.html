@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanScape AI - Urban Landscape Optimization Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="logo">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#logo-gradient)"/>
+                    <path d="M12 28V18L20 12L28 18V28H22V22H18V28H12Z" fill="white"/>
+                    <circle cx="20" cy="16" r="2" fill="#4ADE80"/>
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop stop-color="#10B981"/>
+                            <stop offset="1" stop-color="#059669"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="brand-text">UrbanScape<span class="brand-accent">AI</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-view="dashboard">Dashboard</a>
+            <a href="#" class="nav-link" data-view="generate">Generate</a>
+            <a href="#" class="nav-link" data-view="analyze">Analyze</a>
+            <a href="#" class="nav-link" data-view="optimize">Optimize</a>
+        </div>
+        <div class="nav-actions">
+            <button class="btn btn-ghost" id="api-docs-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                API Docs
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard View -->
+        <div class="view active" id="dashboard-view">
+            <div class="dashboard-grid">
+                <!-- Map Section -->
+                <div class="card map-card">
+                    <div class="card-header">
+                        <h2>Urban Landscape Map</h2>
+                        <div class="card-actions">
+                            <select id="layer-select" class="select-input">
+                                <option value="satellite">Satellite</option>
+                                <option value="terrain">Terrain</option>
+                                <option value="green-space">Green Space</option>
+                                <option value="heat-map">Heat Map</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="map" class="map-container"></div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.555C21.965 6.012 17.461 2 12 2z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="green-coverage">32.5%</span>
+                            <span class="stat-label">Green Coverage</span>
+                        </div>
+                        <span class="stat-trend positive">↑ 2.3%</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="accessibility-score">78%</span>
+                            <span class="stat-label">Accessibility</span>
+                        </div>
+                        <span class="stat-trend positive">↑ 5.1%</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon amber">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v10l4.5 4.5"/>
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="biodiversity-index">0.72</span>
+                            <span class="stat-label">Biodiversity Index</span>
+                        </div>
+                        <span class="stat-trend neutral">→ 0.0</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value" id="optimization-score">85</span>
+                            <span class="stat-label">Optimization Score</span>
+                        </div>
+                        <span class="stat-trend positive">↑ 12</span>
+                    </div>
+                </div>
+
+                <!-- Performance Charts -->
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h2>Performance Metrics</h2>
+                        <div class="card-tabs">
+                            <button class="tab-btn active" data-chart="radar">Overview</button>
+                            <button class="tab-btn" data-chart="bar">Categories</button>
+                            <button class="tab-btn" data-chart="line">Trends</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="performance-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card activity-card">
+                    <div class="card-header">
+                        <h2>Recent Analyses</h2>
+                    </div>
+                    <div class="activity-list" id="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon generate">AI</div>
+                            <div class="activity-content">
+                                <span class="activity-title">Design Generated</span>
+                                <span class="activity-desc">Ecological style, 35% coverage</span>
+                            </div>
+                            <span class="activity-time">2m ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon analyze">📊</div>
+                            <div class="activity-content">
+                                <span class="activity-title">Spatial Analysis</span>
+                                <span class="activity-desc">Green space connectivity assessed</span>
+                            </div>
+                            <span class="activity-time">15m ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon optimize">⚡</div>
+                            <div class="activity-content">
+                                <span class="activity-title">Optimization Complete</span>
+                                <span class="activity-desc">8 Pareto-optimal solutions found</span>
+                            </div>
+                            <span class="activity-time">1h ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generate View -->
+        <div class="view" id="generate-view">
+            <div class="generate-layout">
+                <div class="card config-panel">
+                    <div class="card-header">
+                        <h2>Design Configuration</h2>
+                    </div>
+                    <div class="config-form">
+                        <div class="form-group">
+                            <label>Design Style</label>
+                            <select id="design-style" class="select-input">
+                                <option value="ecological">Ecological</option>
+                                <option value="naturalistic">Naturalistic</option>
+                                <option value="contemporary">Contemporary</option>
+                                <option value="formal">Formal</option>
+                                <option value="therapeutic">Therapeutic</option>
+                                <option value="productive">Productive</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Green Coverage Target</label>
+                            <div class="slider-container">
+                                <input type="range" id="green-coverage-slider" min="15" max="60" value="35">
+                                <span class="slider-value" id="green-coverage-value">35%</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tree Density</label>
+                            <div class="slider-container">
+                                <input type="range" id="tree-density-slider" min="0" max="100" value="50">
+                                <span class="slider-value" id="tree-density-value">50%</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Biodiversity Priority</label>
+                            <div class="slider-container">
+                                <input type="range" id="biodiversity-slider" min="0" max="100" value="70">
+                                <span class="slider-value" id="biodiversity-value">70%</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="water-features" checked>
+                                <span>Include Water Features</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="climate-adaptation" checked>
+                                <span>Climate Adaptation</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Number of Variants</label>
+                            <select id="num-variants" class="select-input">
+                                <option value="1">1 Design</option>
+                                <option value="3" selected>3 Designs</option>
+                                <option value="5">5 Designs</option>
+                                <option value="10">10 Designs</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary btn-generate" id="generate-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/>
+                            </svg>
+                            Generate Designs
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card preview-panel">
+                    <div class="card-header">
+                        <h2>Generated Designs</h2>
+                        <div class="card-actions" id="design-actions" style="display: none;">
+                            <button class="btn btn-ghost btn-sm">Export</button>
+                            <button class="btn btn-ghost btn-sm">Compare</button>
+                        </div>
+                    </div>
+                    <div class="designs-grid" id="designs-grid">
+                        <div class="design-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21,15 16,10 5,21"/>
+                            </svg>
+                            <p>Configure parameters and click "Generate Designs" to create new landscape designs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analyze View -->
+        <div class="view" id="analyze-view">
+            <div class="analyze-layout">
+                <div class="card analysis-config">
+                    <div class="card-header">
+                        <h2>Analysis Settings</h2>
+                    </div>
+                    <div class="config-form">
+                        <div class="form-group">
+                            <label>Analysis Type</label>
+                            <select id="analysis-type" class="select-input">
+                                <option value="comprehensive">Comprehensive</option>
+                                <option value="green-space">Green Space</option>
+                                <option value="accessibility">Accessibility</option>
+                                <option value="environmental">Environmental</option>
+                                <option value="connectivity">Connectivity</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Region ID</label>
+                            <input type="text" id="region-id" class="text-input" value="SG-CENTRAL-01" placeholder="Enter region identifier">
+                        </div>
+
+                        <button class="btn btn-primary" id="analyze-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="20" x2="18" y2="10"/>
+                                <line x1="12" y1="20" x2="12" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="14"/>
+                            </svg>
+                            Run Analysis
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card analysis-results">
+                    <div class="card-header">
+                        <h2>Analysis Results</h2>
+                    </div>
+                    <div class="results-container" id="analysis-results">
+                        <div class="results-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <path d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/>
+                            </svg>
+                            <p>Select analysis type and click "Run Analysis" to see results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optimize View -->
+        <div class="view" id="optimize-view">
+            <div class="optimize-layout">
+                <div class="card optimize-config">
+                    <div class="card-header">
+                        <h2>Optimization Settings</h2>
+                    </div>
+                    <div class="config-form">
+                        <div class="form-group">
+                            <label>Algorithm</label>
+                            <select id="opt-algorithm" class="select-input">
+                                <option value="nsga2">NSGA-II</option>
+                                <option value="nsga3">NSGA-III</option>
+                                <option value="moead">MOEA/D</option>
+                                <option value="spea2">SPEA2</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Population Size</label>
+                            <input type="number" id="population-size" class="text-input" value="50" min="10" max="200">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Generations</label>
+                            <input type="number" id="generations" class="text-input" value="100" min="10" max="500">
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Objective Weights</h3>
+                            
+                            <div class="form-group">
+                                <label>Green Coverage</label>
+                                <div class="slider-container">
+                                    <input type="range" id="weight-green" min="0" max="100" value="25">
+                                    <span class="slider-value">25%</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Biodiversity</label>
+                                <div class="slider-container">
+                                    <input type="range" id="weight-biodiversity" min="0" max="100" value="20">
+                                    <span class="slider-value">20%</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Accessibility</label>
+                                <div class="slider-container">
+                                    <input type="range" id="weight-accessibility" min="0" max="100" value="20">
+                                    <span class="slider-value">20%</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Environmental</label>
+                                <div class="slider-container">
+                                    <input type="range" id="weight-environmental" min="0" max="100" value="20">
+                                    <span class="slider-value">20%</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Cost Efficiency</label>
+                                <div class="slider-container">
+                                    <input type="range" id="weight-cost" min="0" max="100" value="15">
+                                    <span class="slider-value">15%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" id="optimize-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                            Run Optimization
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card pareto-panel">
+                    <div class="card-header">
+                        <h2>Pareto Front</h2>
+                    </div>
+                    <div class="pareto-container" id="pareto-container">
+                        <div class="pareto-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <path d="M3 3v18h18"/>
+                                <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
+                            </svg>
+                            <p>Configure optimization parameters and run to explore the Pareto front</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Processing...</p>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
+

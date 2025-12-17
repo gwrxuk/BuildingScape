@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  urbanscape-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: urbanscape-api
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - LOG_LEVEL=info
+    volumes:
+      - ./data:/app/data:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Development service with hot reload
+  urbanscape-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: urbanscape-dev
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=development
+      - LOG_LEVEL=debug
+    volumes:
+      - ./app:/app/app
+      - ./frontend:/app/frontend
+      - ./data:/app/data
+    profiles:
+      - dev
+
+networks:
+  default:
+    name: urbanscape-network

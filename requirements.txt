@@ -1,0 +1,37 @@
+# Web Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+pydantic==2.5.3
+
+# Data Science & ML
+numpy==1.26.3
+pandas==2.1.4
+scipy==1.12.0
+scikit-learn==1.4.0
+
+# Deep Learning
+torch==2.1.2
+torchvision==0.16.2
+
+# Geospatial
+geopandas==0.14.2
+shapely==2.0.2
+rasterio==1.3.9
+pyproj==3.6.1
+folium==0.15.1
+
+# Optimization
+deap==1.4.1
+pymoo==0.6.1.1
+
+# Visualization
+matplotlib==3.8.2
+seaborn==0.13.1
+plotly==5.18.0
+
+# Utilities
+python-dotenv==1.0.0
+aiofiles==23.2.1
+httpx==0.26.0
+
