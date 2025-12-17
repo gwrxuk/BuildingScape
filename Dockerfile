@@ -1,4 +1,4 @@
-# UrbanScape AI - Urban Landscape Optimization Platform
+# BuildingScape AI - Urban Landscape Optimization Platform
 # Multi-stage Docker build for production deployment
 
 # Stage 1: Build stage
@@ -39,9 +39,9 @@ COPY frontend/ ./frontend/
 COPY data/ ./data/
 
 # Create non-root user for security
-RUN useradd -m -u 1000 urbanscape && \
-    chown -R urbanscape:urbanscape /app
-USER urbanscape
+RUN useradd -m -u 1000 buildingscape && \
+    chown -R buildingscape:buildingscape /app
+USER buildingscape
 
 # Expose port
 EXPOSE 8000

@@ -1,4 +1,4 @@
-# UrbanScape AI - Urban Landscape Optimization Platform
+# BuildingScape AI - Urban Landscape Optimization Platform
 
 An intelligent platform for urban landscape planning and design using generative AI, spatial analysis, and multi-objective optimization.
 
@@ -110,10 +110,10 @@ This platform supports research in:
 If you use this platform in your research, please cite:
 
 ```bibtex
-@software{urbanscape_ai,
-  title = {UrbanScape AI: Urban Landscape Optimization Platform},
+@software{buildingscape_ai,
+  title = {BuildingScape AI: Urban Landscape Optimization Platform},
   year = {2025},
-  url = {https://github.com/urbanscape-ai}
+  url = {https://github.com/buildingscape-ai}
 }
 ```
 

@@ -1,11 +1,11 @@
 version: '3.8'
 
 services:
-  urbanscape-api:
+  buildingscape-api:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: urbanscape-api
+    container_name: buildingscape-api
     ports:
       - "8000:8000"
     environment:
@@ -22,11 +22,11 @@ services:
       start_period: 10s
 
   # Development service with hot reload
-  urbanscape-dev:
+  buildingscape-dev:
     build:
       context: .
       dockerfile: Dockerfile.dev
-    container_name: urbanscape-dev
+    container_name: buildingscape-dev
     ports:
       - "8000:8000"
     environment:
@@ -41,4 +41,4 @@ services:
 
 networks:
   default:
-    name: urbanscape-network
+    name: buildingscape-network

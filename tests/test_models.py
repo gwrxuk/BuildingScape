@@ -1,5 +1,5 @@
 """
-Tests for AI models in UrbanScape AI
+Tests for AI models in BuildingScape AI
 """
 
 import pytest

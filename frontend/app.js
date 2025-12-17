@@ -1,5 +1,5 @@
 /**
- * UrbanScape AI - Frontend Application
+ * BuildingScape AI - Frontend Application
  * Urban Landscape Optimization Platform
  */
 

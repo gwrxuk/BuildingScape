@@ -1,4 +1,4 @@
-# UrbanScape AI - Development Dockerfile
+# BuildingScape AI - Development Dockerfile
 # Includes hot reload and development tools
 
 FROM python:3.11-slim

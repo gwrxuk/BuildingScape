@@ -1,4 +1,4 @@
 """
-Tests for UrbanScape AI
+Tests for BuildingScape AI
 """
 

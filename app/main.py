@@ -1,5 +1,5 @@
 """
-UrbanScape AI - Main FastAPI Application
+BuildingScape AI - Main FastAPI Application
 Urban Landscape Optimization Platform
 """
 
@@ -13,7 +13,7 @@ from app.routers import analysis, generation, optimization, data
 
 # Initialize FastAPI app
 app = FastAPI(
-    title="UrbanScape AI",
+    title="BuildingScape AI",
     description="Urban Landscape Optimization Platform using Generative AI and Spatial Analysis",
     version="0.1.0",
     docs_url="/api/docs",
@@ -48,7 +48,7 @@ async def root():
     if os.path.exists(index_path):
         return FileResponse(index_path)
     return {
-        "message": "UrbanScape AI - Urban Landscape Optimization Platform",
+        "message": "BuildingScape AI - Urban Landscape Optimization Platform",
         "version": "0.1.0",
         "docs": "/api/docs"
     }
@@ -58,7 +58,7 @@ async def health_check():
     """Health check endpoint"""
     return {
         "status": "healthy",
-        "service": "UrbanScape AI",
+        "service": "BuildingScape AI",
         "version": "0.1.0"
     }
 
@@ -66,7 +66,7 @@ async def health_check():
 async def api_info():
     """API information endpoint"""
     return {
-        "name": "UrbanScape AI API",
+        "name": "BuildingScape AI API",
         "version": "0.1.0",
         "description": "Urban Landscape Optimization Platform",
         "modules": {

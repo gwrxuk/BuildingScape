@@ -1,10 +1,10 @@
-# Contributing to UrbanScape AI
+# Contributing to BuildingScape AI
 
-Thank you for your interest in contributing to UrbanScape AI! This document provides guidelines for contributing to this urban landscape optimization platform.
+Thank you for your interest in contributing to BuildingScape AI! This document provides guidelines for contributing to this urban landscape optimization platform.
 
 ## 🎯 Project Goals
 
-UrbanScape AI aims to:
+BuildingScape AI aims to:
 - Automate urban landscape design using generative AI
 - Provide spatial analysis tools for performance assessment
 - Enable multi-objective optimization for sustainable design
@@ -23,8 +23,8 @@ UrbanScape AI aims to:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-org/urbanscape-ai.git
-   cd urbanscape-ai
+   git clone https://github.com/your-org/buildingscape-ai.git
+   cd buildingscape-ai
    ```
 
 2. **Create virtual environment**
@@ -52,7 +52,7 @@ UrbanScape AI aims to:
 ## 📁 Project Structure
 
 ```
-urbanscape-ai/
+buildingscape-ai/
 ├── app/                    # Main application
 │   ├── main.py            # FastAPI application
 │   ├── routers/           # API endpoints
@@ -165,7 +165,7 @@ pytest tests/test_spatial.py
 
 - **Issues**: Use GitHub Issues for bugs and features
 - **Discussions**: Use GitHub Discussions for questions
-- **Email**: research@urbanscape-ai.org for collaboration
+- **Email**: research@buildingscape-ai.org for collaboration
 
 ## 📄 License
 
