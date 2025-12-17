@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 import os
 
-from app.routers import analysis, generation, optimization, data
+from app.routers import analysis, generation, optimization, data, integrations
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -34,6 +34,7 @@ app.include_router(analysis.router, prefix="/api/analysis", tags=["Spatial Analy
 app.include_router(generation.router, prefix="/api/generation", tags=["Generative AI"])
 app.include_router(optimization.router, prefix="/api/optimization", tags=["Optimization"])
 app.include_router(data.router, prefix="/api/data", tags=["Data Management"])
+app.include_router(integrations.router, prefix="/api/integrations", tags=["Design Tool Integrations"])
 
 # Mount static files for frontend
 frontend_path = os.path.join(os.path.dirname(__file__), "..", "frontend", "dist")
@@ -73,13 +74,15 @@ async def api_info():
             "spatial_analysis": "GIS-based spatial analysis and assessment",
             "generative_ai": "Neural network-based landscape generation",
             "optimization": "Multi-objective optimization engine",
-            "data_management": "Dataset handling and preprocessing"
+            "data_management": "Dataset handling and preprocessing",
+            "integrations": "External design tool connectivity"
         },
         "endpoints": {
             "analysis": "/api/analysis",
             "generation": "/api/generation",
             "optimization": "/api/optimization",
-            "data": "/api/data"
+            "data": "/api/data",
+            "integrations": "/api/integrations"
         }
     }
 
